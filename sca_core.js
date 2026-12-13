@@ -904,7 +904,7 @@ try {
   const resp = await fetch(uploadUrl, {
     method: 'PUT',
     headers: {
-      'Authorization': 'Bearer ' + ANONKEY,
+      'Authorization': 'Bearer ' + ((await window.supa.auth.getSession()).data.session?.access_token || ''),
       'apikey': ANONKEY,
       'Content-Type': file.type,
       'x-upsert': 'true'
@@ -2971,7 +2971,7 @@ reader.onload = async function(e) {
     let resp = await fetch(uploadUrl, {
       method: 'PUT',
       headers: {
-        'Authorization': 'Bearer ' + ANONKEY,
+        'Authorization': 'Bearer ' + ((await window.supa.auth.getSession()).data.session?.access_token || ''),
         'apikey': ANONKEY,
         'Content-Type': file.type,
         'x-upsert': 'true'

@@ -19,7 +19,6 @@ jobs:
           for i in 1 2 3 4 5; do
             curl -fsS -o /dev/null \
               -H "apikey: $SUPABASE_KEY" \
-              -H "Authorization: Bearer $SUPABASE_KEY" \
               "https://hlkakdaulmenrcyarhgq.supabase.co/rest/v1/configuracoes?select=*&limit=1"
             sleep 5
           done
